@@ -273,6 +273,64 @@ You have two options:
 
 ---
 
+### Step 4.5: ⚠️ CRITICAL - Initialize Database Roles
+
+**This step is REQUIRED or account creation will fail!**
+
+The application needs 3 user roles in the database. Without these, users cannot register accounts!
+
+1. **Open MySQL Command Line Client**:
+   - Search for "MySQL Command Line Client" in Start Menu
+   - OR open Command Prompt and type: `mysql -u root -p`
+   - Enter your MySQL root password
+
+2. **Run these commands**:
+   
+   ```sql
+   -- Switch to the application database
+   USE finance_tracker_db;
+   
+   -- Insert the required roles (CRITICAL!)
+   INSERT INTO roles (name) VALUES 
+       ('ROLE_USER'),
+       ('ROLE_ADMIN'),
+       ('ROLE_MODERATOR')
+   ON DUPLICATE KEY UPDATE name=name;
+   ```
+
+3. **Verify the roles were created**:
+   
+   ```sql
+   SELECT * FROM roles;
+   ```
+   
+   You should see:
+   ```
+   +----+----------------+
+   | id | name           |
+   +----+----------------+
+   |  1 | ROLE_USER      |
+   |  2 | ROLE_ADMIN     |
+   |  3 | ROLE_MODERATOR |
+   +----+----------------+
+   3 rows in set
+   ```
+
+4. **Exit MySQL**:
+   ```sql
+   exit;
+   ```
+
+✅ **Database is now ready!**
+
+> **💡 Why is this needed?**  
+> When users create an account, the application assigns them the "ROLE_USER" role. If this role doesn't exist in the database, registration will fail with "An unexpected error occurred."
+
+> **⚠️ Don't Skip This!**  
+> This is the #1 reason clients report "cannot create account" errors.
+
+---
+
 ### Step 5: Build the Application
 
 1. **Open Command Prompt** in the project folder:
@@ -527,6 +585,65 @@ cd finance-tracker
    Get Gmail App Password at: https://myaccount.google.com/security
 
 6. **Save the file** (Ctrl + O, Enter, Ctrl + X if using nano)
+
+---
+
+### Step 4.5: ⚠️ CRITICAL - Initialize Database Roles
+
+**This step is REQUIRED or account creation will fail!**
+
+The application needs 3 user roles in the database. Without these, users cannot register accounts!
+
+1. **Open MySQL from Terminal**:
+   ```bash
+   mysql -u root -p
+   ```
+   - Enter your MySQL root password
+
+2. **Run these commands**:
+   
+   ```sql
+   -- Switch to the application database
+   USE finance_tracker_db;
+   
+   -- Insert the required roles (CRITICAL!)
+   INSERT INTO roles (name) VALUES 
+       ('ROLE_USER'),
+       ('ROLE_ADMIN'),
+       ('ROLE_MODERATOR')
+   ON DUPLICATE KEY UPDATE name=name;
+   ```
+
+3. **Verify the roles were created**:
+   
+   ```sql
+   SELECT * FROM roles;
+   ```
+   
+   You should see:
+   ```
+   +----+----------------+
+   | id | name           |
+   +----+----------------+
+   |  1 | ROLE_USER      |
+   |  2 | ROLE_ADMIN     |
+   |  3 | ROLE_MODERATOR |
+   +----+----------------+
+   3 rows in set
+   ```
+
+4. **Exit MySQL**:
+   ```sql
+   exit;
+   ```
+
+✅ **Database is now ready!**
+
+> **💡 Why is this needed?**  
+> When users create an account, the application assigns them the "ROLE_USER" role. If this role doesn't exist in the database, registration will fail with "An unexpected error occurred."
+
+> **⚠️ Don't Skip This!**  
+> This is the #1 reason clients report "cannot create account" errors.
 
 ---
 
